@@ -47,12 +47,13 @@
  const startButton=$('start')
  function play(){
   startButton.hidden=true
+  video.controls=true
   video.play().catch(err=>{
-    if(err.name==='NotAllowedError')startButton.hidden=false
+    if(err.name==='NotAllowedError'){video.controls=false;startButton.hidden=false}
   })
  }
  startButton.onclick=play
- video.onplaying=()=>{startButton.hidden=true}
+ video.onplaying=()=>{startButton.hidden=true;video.controls=true}
  video.onerror=()=>{
   if(!video.getAttribute('src'))return
   startButton.hidden=true
@@ -65,6 +66,7 @@
   dialog.classList.toggle('vertical',id==='yaml')
   if(!dialog.open)dialog.showModal()
   stopOrPlay()
+  video.controls=!fromLink
   video.poster='media/'+id+'.png'
   video.src=source(id)
   startButton.hidden=!fromLink
