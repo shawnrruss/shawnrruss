@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Shawn Russ — A fix you can verify</title>
+<meta name="description" content="Bug fixes, regression tests and automation by Shawn Russ. Explore a merged Python fix, try scheduling edge cases and watch the 40-second reel.">
+<meta name="theme-color" content="#111215">
+<link rel="canonical" href="https://shawnrruss.github.io/shawnrruss/">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<meta property="og:title" content="Shawn Russ — A fix you can verify">
+<meta property="og:description" content="Five short software demos and two interactive case studies.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://shawnrruss.github.io/shawnrruss/media/reel.png">
+<meta property="og:url" content="https://shawnrruss.github.io/shawnrruss/">
+<link rel="preload" href="media/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="portfolio.css"></head>
+<body><svg class="symbols" width="0" height="0" aria-hidden="true"><defs>
+<symbol viewBox="0 0 40 40" id="m"><path d="M2 38C2 24 16 20 17 2M22 38C22 24 36 20 37 2" fill="none" stroke="currentColor" stroke-width="8"/></symbol>
+<symbol viewBox="0 0 24 24" id="p"><path d="M5 3Q5 1 7 2L22 11Q23 12 22 13L7 22Q5 23 5 21Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="a"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="2.25"/></symbol>
+</defs></svg>
+<div class="wrap" id="top">
+<header><a class="name" href="#top"><svg><use href="#m"/></svg>Shawn Russ</a><nav><a href="#work">Work</a><a href="#fix">Case study</a><a href="#scope">Services</a></nav><button class="ghost" data-film="reel"><svg><use href="#p"/></svg>Watch reel</button></header>
+</div><main><div class="wrap"><section id="hero" aria-label="Introduction">
+<div class="copy">
+<div class="mono"><i></i> Software developer &nbsp; / &nbsp; Selected work</div>
+<h1>A fix you<br>can <em>verify.</em></h1>
+<p>I reproduce the failure, fix it, and leave you a test that catches it if it comes back.</p>
+<div class="actions"><button class="play" data-film="reel"><svg><use href="#p"/></svg>Play the reel <span>0:40</span></button><a href="#work">Explore work ↓</a></div></div>
+<div id="object"><video id="loop" aria-hidden="true" preload="metadata" muted loop playsinline poster="media/chrome.jpg"></video><button id="motion" aria-label="Pause animation"><span></span></button></div>
+</section>
+<aside><b>Open-source contributions</b><span class="rule"></span><a href="https://github.com/microsoft/PyRIT/pull/3956" target="_blank" rel="noreferrer">Microsoft PyRIT <svg><use href="#a"/></svg></a><a href="https://github.com/saltstack/salt/pull/70653" target="_blank" rel="noreferrer">Salt <svg><use href="#a"/></svg></a><a href="https://github.com/elmohq/elmo/pull/1089" target="_blank" rel="noreferrer">Elmo <svg><use href="#a"/></svg></a></aside>
+<section id="work">
+<div class="sec"><div class="mono">01 &nbsp; / &nbsp; Selected work</div><h2>See it in action.</h2></div>
+<div class="feature">
+<button class="art" data-film="book" aria-label="Watch Muddy Paws"><img loading="lazy" decoding="async" width="1200" height="675" alt="Muddy Paws grooming scheduler" src="media/book.jpg"><span class="pulse"><svg><use href="#p"/></svg></span></button>
+<div class="blurb"><div class="mono">Booking software &nbsp; / &nbsp; Demo</div><h3>One groomer.<br>Two requests.</h3><p>Pip’s groom ends at noon. The next client wants that same time. How do you protect cleanup time without losing a booking?</p><button class="under" data-film="book">Play Muddy Paws <span>0:24</span> ↗</button></div>
+</div>
+<section id="booking" class="schedule" aria-labelledby="busy">
+<div class="form"><div class="mono">Try a time &nbsp; / &nbsp; Recorded results</div>
+<h4 id="busy">Will it fit?</h4>
+<p>Pip has the 10:30 AM to noon slot. Cleanup takes ten minutes. Choose a second service, then move the slider.</p>
+<div class="field"><select id="service" aria-label="Second service"></select></div>
+</div>
+<div class="timeline">
+<div class="slotrow"><output id="time" for="try"></output><strong id="okay"></strong></div>
+<div class="rail"><div id="track" aria-hidden="true"></div><input id="try" aria-label="Second appointment start time" type="range" min="0" max="24" value="10" step="1"></div>
+<div class="scale"><span>8 AM</span><span>10 AM</span><span>Noon</span><span>2 PM</span></div>
+<p id="why" aria-live="polite"></p>
+<div id="jumps"><button value="10">10:30 AM</button><button value="16">Noon</button><button value="17">12:15 PM</button><button value="23">1:45 PM</button></div>
+</div></section>
+<div class="duo">
+<article><button class="art" data-film="story" aria-label="Watch the Storybook case"><img loading="lazy" decoding="async" width="1200" height="675" alt="A local reproduction of the Storybook issue" src="media/story.jpg"><span class="pulse"><svg><use href="#p"/></svg></span></button>
+<div class="mono">Developer tooling &nbsp; / &nbsp; Proposed fix</div>
+<h3>Which Button belongs?</h3><p>Two files share a title. A visual test can displace the public button in the docs. I ran the original and proposed selection logic with both file orders.</p>
+<div class="links"><button class="under" data-film="story">Watch <span>0:24</span></button><a href="https://github.com/storybookjs/storybook/pull/38304#issuecomment-7676737055" rel="noreferrer" target="_blank">View review ↗</a></div></article>
+<article><button class="art" data-film="coffee" aria-label="Watch the Northwind report"><img loading="lazy" decoding="async" width="1200" height="675" alt="Northwind Roasters sample annual report" src="media/coffee.jpg"><span class="pulse"><svg><use href="#p"/></svg></span></button>
+<div class="mono">Data visualization &nbsp; / &nbsp; Sample figures</div>
+<h3>A year in coffee.</h3><p>A data file drives the product labels, quarterly charts and revenue totals in an animated annual report for a fictional roastery.</p>
+<button class="under" data-film="coffee">Play Northwind <span>0:20</span> ↗</button></article></div></section></div>
+<section id="fix"><div class="wrap">
+<div class="mono">02 &nbsp; / &nbsp; Microsoft PyRIT &nbsp; · &nbsp; Merged contribution</div>
+<h2>One setting. Two values.</h2>
+<div class="pair"><div class="intro"><h3>Which one counts?</h3><p>When a setting appeared twice, the parser silently kept the last value. The fix flags the conflict and identifies both lines. An intentional override still works.</p>
+<p>I ran eight examples through two versions of the code with both the Python and C parsers. All 32 local results matched expectations.</p><div class="fixlinks"><button class="primary" data-film="yaml"><svg><use href="#p"/></svg>Watch the fix <span>0:20</span></button><a href="https://github.com/microsoft/PyRIT/pull/3956" rel="noreferrer" target="_blank">Merged PR #3956 ↗</a></div></div>
+<div class="proof" aria-label="Recorded parser results"><div class="tabs"><button id="dup" aria-pressed="true">Duplicate key</button><button id="over" aria-pressed="false">Valid override</button></div>
+<div class="mono">Sample YAML &nbsp; / &nbsp; Recorded results</div>
+<div id="code" role="region" aria-live="polite"></div><div class="verdict" aria-live="polite"><div><small>Original</small><b id="old"></b></div><div><small>Merged</small><b id="new"></b></div></div>
+<div class="examples"><span id="pos"></span><div class="field"><select id="examples" aria-label="Explore all eight checks"></select></div></div>
+</div></div></div></section>
+<div class="wrap">
+<section id="scope"><div class="mono">03 &nbsp; / &nbsp; Services</div>
+<div class="pair"><h2>Start with one<br><em>broken workflow.</em></h2>
+<div><p>Bring a sample input and the result you expected. I can narrow down where the behavior changes, deliver a focused patch, and show the difference with a repeatable check.</p>
+<details><summary>Bug investigation and repair</summary><p>A minimal reproduction, a proposed fix and a regression test. If the cause is unclear, I scope the investigation first.</p></details>
+<details><summary>Automation and reporting</summary><p>A repeatable way to turn your exported records into a comparison, exception list or visual report. I include an example run and checks for inconsistent data.</p></details>
+<details><summary>Workflow testing</summary><p>A browser or API test for one customer journey, including an edge case. The handoff includes steps to rerun the check.</p></details>
+</div></div>
+</section>
+</div></main><div class="wrap"><footer><a class="name" href="#top"><svg><use href="#m"/></svg>Shawn Russ</a><p>AI-assisted development. Public contributions and independent examples. <a class="github" href="https://github.com/shawnrruss" rel="noreferrer">GitHub ↗</a></p><a href="#top">Back to top ↑</a></footer></div>
+<dialog id="watch" aria-labelledby="now"><div class="bar"><b id="now"></b><button id="close" aria-label="Close video">✕</button></div><div id="stage"><video controls playsinline id="player" aria-describedby="note" preload="metadata"></video><button id="start" type="button" hidden><svg><use href="#p"/></svg>Play video</button></div><div class="note" id="note"></div></dialog>
+<script defer src="portfolio.js"></script></body></html>
